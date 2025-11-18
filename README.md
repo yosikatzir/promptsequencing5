@@ -1,18 +1,16 @@
 # Banking AI - Sequential Prompt Processing System
 
-## Overview
+AI-powered call analysis system that processes banking call recordings through AWS Transcribe and multiple sequential Claude AI prompts with intelligent caching and output chaining.
 
-This system processes banking call recordings through AWS Transcribe and multiple sequential AI prompts using AWS Bedrock (Claude models). The system supports advanced features like prompt caching, output chaining, and multi-part JSON extraction.
+## Key Features
 
-## Features
-
-- **Sequential Prompt Processing**: Multiple specialized prompts for comprehensive analysis
-- **Prompt Caching**: ~90% cost reduction on repeated content
-- **Output Chaining**: Results from one prompt feed into subsequent prompts
-- **Multi-Part JSON Extraction**: Extract specific fields from previous outputs
-- **Automatic Retry Logic**: Handles throttling and timeout errors gracefully
-- **Flexible Configuration**: JSON-based prompt configuration without code changes
-- **Regional Support**: Deployed in eu-west-1 for Claude 3.7 Sonnet access
+- **Sequential Prompt Processing** - Chain multiple specialized prompts for comprehensive analysis
+- **Prompt Caching** - Achieve ~90% cost reduction on repeated content
+- **Output Chaining** - Feed results from one prompt into subsequent prompts
+- **Multi-Part JSON Extraction** - Extract specific fields from previous outputs
+- **Automatic Retry Logic** - Gracefully handle throttling and timeout errors
+- **Configuration-Driven** - Update prompts via JSON without code changes
+- **Regional Deployment** - EU-west-1 for Claude 3.7 Sonnet access
 
 ## Architecture
 
@@ -35,122 +33,76 @@ Text Upload ──────────────────────�
 - AWS Account with Bedrock access (eu-west-1)
 - Terraform installed
 - AWS CLI configured
-- Access to Claude 3.7 Sonnet model in eu-west-1
+- Claude 3.7 Sonnet model access
 
-### Deployment
-
-```bash
-# 1. Clone/navigate to repository
-cd PromptSequencing4
-
-# 2. Run deployment script
-./deploy.sh
-
-# 3. Test with a file
-aws s3 cp test_audio.mp3 s3://bll-sandbox-banking-ai-core-bucket-eu-west-1/Banking/recordings/
-```
-
-### Manual Deployment
+### Deploy
 
 ```bash
-# Package lambdas
-zip -j lambda-transcribe.py.zip lambda-transcribe.py
-zip -j lambda-summarize.py.zip lambda-summarize.py
+# Clone repository
+cd promptsequencing5
 
 # Deploy infrastructure
 terraform init
-terraform plan
 terraform apply
 
-# Upload configuration files
-aws s3 sync ./Uploadfiles/ s3://bll-sandbox-banking-ai-core-bucket-eu-west-1/ConfigFiles/
+# Package and upload lambdas
+zip -j lambda-transcribe.py.zip lambda-transcribe.py
+zip -j lambda-summarize.py.zip lambda-summarize.py
+
+# Upload to S3 (update bucket name)
+aws s3 cp lambda-transcribe.py.zip s3://YOUR-BUCKET/
+aws s3 cp lambda-summarize.py.zip s3://YOUR-BUCKET/
 ```
 
-## Project Structure
+### Test
 
-```
-PromptSequencing4/
-├── lambda-transcribe.py          # Transcription initiation
-├── lambda-summarize.py           # Sequential prompt processing
-├── main.tf                       # Terraform infrastructure
-├── terraform.tfvars              # Terraform variables (eu-west-1)
-├── deploy.sh                     # Automated deployment script
-├── MIGRATION_GUIDE.md            # Comprehensive migration guide
-├── README.md                     # This file
-├── Uploadfiles/                  # Configuration files for S3
-│   ├── prompt_configuration.json # Main prompt configuration
-│   ├── summary_system_prompt.txt # Analysis system prompt
-│   ├── summary_user_prompt.txt   # Analysis user prompt
-│   ├── summary.json              # Analysis output schema
-│   ├── evaluation_system_prompt.txt
-│   ├── evaluation_user_prompt.txt
-│   ├── evaluation.json
-│   ├── topics_system_prompt.txt
-│   ├── topics_user_prompt.txt
-│   ├── topics.json
-│   ├── sentiment_options.txt
-│   └── ...
-└── ipynb_to_integrate/
-    └── fullanalysis.ipynb        # Original notebook (reference)
-```
+```bash
+# Upload test file
+aws s3 cp test_audio.mp3 s3://YOUR-BUCKET/Banking/recordings/
 
-## S3 Folder Structure
-
-```
-s3://bll-sandbox-banking-ai-core-bucket-eu-west-1/
-├── Banking/
-│   ├── recordings/        # Upload audio/text files here
-│   ├── transcription/     # Formatted transcripts
-│   └── Summary/          # Final analysis results (JSON)
-└── ConfigFiles/          # Prompt configurations
-    ├── prompt_configuration.json
-    ├── summary_system_prompt.txt
-    ├── summary_user_prompt.txt
-    └── ...
+# Monitor logs
+aws logs tail /aws/lambda/bll-sandbox-banking_ai_summarize --follow
 ```
 
 ## Usage
 
-### Processing Audio Files
+### Process Audio Files
+
+Upload audio files to trigger automatic transcription and analysis:
 
 ```bash
-# Upload audio file
-aws s3 cp call_recording.mp3 s3://bucket-name/Banking/recordings/
-
-# System automatically:
-# 1. Transcribes audio (lambda-transcribe)
-# 2. Processes through sequential prompts (lambda-summarize)
-# 3. Saves results to Banking/Summary/
+aws s3 cp call_recording.mp3 s3://YOUR-BUCKET/Banking/recordings/
 ```
 
-### Processing Text Files
+System automatically:
+1. Transcribes audio via AWS Transcribe
+2. Processes through sequential prompts
+3. Saves JSON results to `Banking/Summary/`
+
+### Process Text Files
+
+Skip transcription by uploading text directly:
 
 ```bash
-# Upload transcription directly
-aws s3 cp transcription.txt s3://bucket-name/Banking/recordings/
-
-# System automatically:
-# 1. Detects text file
-# 2. Processes through sequential prompts (lambda-summarize)
-# 3. Saves results to Banking/Summary/
+aws s3 cp transcription.txt s3://YOUR-BUCKET/Banking/recordings/
 ```
 
-### Viewing Results
+### View Results
 
 ```bash
-# List analysis results
-aws s3 ls s3://bucket-name/Banking/Summary/
+# List results
+aws s3 ls s3://YOUR-BUCKET/Banking/Summary/
 
-# Download result
-aws s3 cp s3://bucket-name/Banking/Summary/call_123_analysis.json .
-
-# View result
+# Download and view
+aws s3 cp s3://YOUR-BUCKET/Banking/Summary/call_123_analysis.json .
 cat call_123_analysis.json | jq .
 ```
 
 ## Configuration
 
-### Prompt Configuration (ConfigFiles/prompt_configuration.json)
+### Prompt Configuration Structure
+
+Create `ConfigFiles/prompt_configuration.json` in S3:
 
 ```json
 {
@@ -165,6 +117,18 @@ cat call_123_analysis.json | jq .
       "use_previous_output_as": null,
       "use_caching": true,
       "json_extraction_mapping": null
+    },
+    {
+      "prompt_name": "evaluate_call",
+      "model_id": "eu.anthropic.claude-3-7-sonnet-20250219-v1:0",
+      "temperature": 0.1,
+      "system_prompt_file": "evaluation_system_prompt.txt",
+      "user_prompt_file": "evaluation_user_prompt.txt",
+      "use_previous_output_as": "analyze_call",
+      "use_caching": false,
+      "json_extraction_mapping": {
+        "{{summary}}": "analyze_call.summary"
+      }
     }
   ],
   "global_settings": {
@@ -174,115 +138,168 @@ cat call_123_analysis.json | jq .
 }
 ```
 
+### Configuration Parameters
+
+| Parameter | Description |
+|-----------|-------------|
+| `prompt_name` | Unique identifier for this prompt |
+| `model_id` | Bedrock model ID |
+| `temperature` | Model temperature (0-1) |
+| `system_prompt_file` | System prompt filename in ConfigFiles/ |
+| `user_prompt_file` | User prompt filename in ConfigFiles/ |
+| `additional_files` | Extra files to load (schemas, examples) |
+| `use_previous_output_as` | Insert output from another prompt |
+| `use_caching` | Enable prompt caching (first prompt only) |
+| `json_extraction_mapping` | Extract specific JSON fields from previous outputs |
+
 ### Adding a New Prompt
 
-1. Create prompt files in `Uploadfiles/`:
+1. Create prompt files:
    - `new_system_prompt.txt`
    - `new_user_prompt.txt`
 
-2. Add to `prompt_configuration.json`:
+2. Add configuration entry:
    ```json
    {
      "prompt_name": "new_analysis",
      "model_id": "eu.anthropic.claude-3-7-sonnet-20250219-v1:0",
      "system_prompt_file": "new_system_prompt.txt",
      "user_prompt_file": "new_user_prompt.txt",
-     "use_previous_output_as": "analyze_call",
-     "use_caching": true
+     "use_previous_output_as": "analyze_call"
    }
    ```
 
 3. Upload to S3:
    ```bash
-   aws s3 cp Uploadfiles/prompt_configuration.json s3://bucket/ConfigFiles/
+   aws s3 sync ./ConfigFiles/ s3://YOUR-BUCKET/ConfigFiles/
    ```
+
+## Project Structure
+
+```
+promptsequencing5/
+├── lambda-transcribe.py          # Initiates AWS Transcribe jobs
+├── lambda-summarize.py           # Sequential prompt processor
+├── main.tf                       # Core infrastructure
+├── providers.tf                  # Terraform providers
+├── vars.tf                       # Variable definitions
+├── terraform.tfvars              # Variable values
+└── README.md                     # This file
+```
+
+## S3 Bucket Organization
+
+```
+s3://YOUR-BUCKET/
+├── Banking/
+│   ├── recordings/        # Input: audio/text files
+│   ├── transcription/     # Formatted transcripts
+│   └── Summary/          # Output: analysis results (JSON)
+└── ConfigFiles/          # Prompt configurations
+    ├── prompt_configuration.json
+    ├── summary_system_prompt.txt
+    ├── summary_user_prompt.txt
+    ├── evaluation_system_prompt.txt
+    ├── evaluation_user_prompt.txt
+    ├── topics_system_prompt.txt
+    └── topics_user_prompt.txt
+```
+
+## Cost Optimization
+
+### Prompt Caching Impact
+
+Enable caching on your first prompt to achieve significant savings:
+
+- **First prompt**: Creates cache (~8,000 tokens)
+- **Subsequent prompts**: Read from cache (90% cost reduction)
+- **Overall savings**: ~50% per transcription
+
+### Cost Comparison Example
+
+| Volume | Without Caching | With Caching | Savings |
+|--------|----------------|--------------|---------|
+| 3 prompts | 26,400 tokens | 13,260 tokens | 50% |
+| 10 files/day | 264,000 tokens | 132,600 tokens | 50% |
+| 300 files/month | 7.92M tokens | 3.98M tokens | 50% |
+
+**Note**: Cache expires after 5 minutes. Each new transcription creates a new cache.
 
 ## Monitoring
 
 ### CloudWatch Logs
 
-- Transcribe Lambda: `/aws/lambda/bll-sandbox-banking_ai_transcribe`
-- Summarize Lambda: `/aws/lambda/bll-sandbox-banking_ai_summarize`
-
-### Key Metrics
-
-- **Token Usage**: Monitor cache creation/read tokens
-- **Retry Counts**: Check if throttling is occurring
-- **Error Rates**: Monitor failed prompts
-- **Processing Time**: Track end-to-end latency
-
-### View Logs
-
 ```bash
-# Transcribe lambda logs
+# Transcribe Lambda
 aws logs tail /aws/lambda/bll-sandbox-banking_ai_transcribe --follow
 
-# Summarize lambda logs
+# Summarize Lambda
 aws logs tail /aws/lambda/bll-sandbox-banking_ai_summarize --follow
 ```
 
-## Cost Optimization
+### Key Metrics to Monitor
 
-### Prompt Caching Benefits
-
-With caching enabled:
-- First prompt: Creates cache (~8,000 tokens)
-- Subsequent prompts: Read from cache (90% savings)
-- **Total savings**: ~50% reduction per transcription
-
-### Example Cost Comparison
-
-| Scenario | Without Caching | With Caching | Savings |
-|----------|----------------|--------------|---------|
-| 3 prompts | 26,400 tokens | 13,260 tokens | 50% |
-| 10 files/day | 264,000 tokens/day | 132,600 tokens/day | 50% |
-| 300 files/month | 7.92M tokens/month | 3.98M tokens/month | 50% |
+- **Token Usage** - Cache creation vs. cache read tokens
+- **Retry Counts** - Indicates throttling issues
+- **Error Rates** - Failed prompts or parsing errors
+- **Processing Time** - End-to-end latency
 
 ## Troubleshooting
 
 ### Common Issues
 
-**"Failed to load prompt configuration"**
-- Ensure `prompt_configuration.json` is in S3 ConfigFiles/
-- Verify JSON is valid
+**Failed to load prompt configuration**
+```
+✓ Ensure prompt_configuration.json exists in S3 ConfigFiles/
+✓ Validate JSON syntax with: cat config.json | jq .
+```
 
 **High retry counts**
-- Check AWS Bedrock quotas
-- Increase `retry_delay_seconds` in configuration
+```
+✓ Check AWS Bedrock quotas in console
+✓ Increase retry_delay_seconds in configuration
+✓ Consider rate limit increase request
+```
 
 **No cache hits**
-- Cache expires after 5 minutes (expected behavior)
-- Each new transcription creates new cache
+```
+✓ Cache expires after 5 minutes (expected)
+✓ Each new transcription creates new cache
+✓ Only first prompt should use_caching: true
+```
 
 **JSON parsing errors**
-- Check model output format
-- Verify prompts request JSON output
-- Review raw output in error logs
+```
+✓ Verify prompts explicitly request JSON output
+✓ Check raw model output in CloudWatch logs
+✓ Ensure output matches expected schema
+```
 
-## Documentation
-
-- **MIGRATION_GUIDE.md**: Comprehensive migration and configuration guide
-- **Uploadfiles/prompt_configuration.json**: Configuration examples
-- **ipynb_to_integrate/fullanalysis.ipynb**: Original notebook reference
+**Permission errors**
+```
+✓ Verify Lambda IAM roles have S3 and Bedrock permissions
+✓ Check bucket policies allow Lambda access
+✓ Confirm Bedrock model access in eu-west-1
+```
 
 ## Development
 
 ### Local Testing
 
-The lambda functions can be tested locally:
+Test lambda functions locally with sample events:
 
 ```python
-# Test event for transcribe lambda
+# Transcribe Lambda event
 event = {
     "Records": [{
         "s3": {
-            "bucket": {"name": "test-bucket"},
+            "bucket": {"name": "YOUR-BUCKET"},
             "object": {"key": "Banking/recordings/test.mp3"}
         }
     }]
 }
 
-# Test event for summarize lambda (transcribe completion)
+# Summarize Lambda event
 event = {
     "detail": {
         "TranscriptionJobName": "test-job-123"
@@ -290,38 +307,90 @@ event = {
 }
 ```
 
-### Running Tests
+### Validation
 
 ```bash
 # Validate Terraform
 terraform validate
+terraform plan
 
-# Check JSON configuration
-cat Uploadfiles/prompt_configuration.json | jq .
+# Check JSON syntax
+cat ConfigFiles/prompt_configuration.json | jq .
 
 # Lint Python
 pylint lambda-transcribe.py lambda-summarize.py
 ```
 
+## Advanced Features
+
+### Output Chaining
+
+Chain prompts together by referencing previous outputs:
+
+```json
+{
+  "prompt_name": "evaluation",
+  "use_previous_output_as": "analyze_call"
+}
+```
+
+The entire output from `analyze_call` is inserted into the user prompt.
+
+### JSON Extraction Mapping
+
+Extract specific fields from previous JSON outputs:
+
+```json
+{
+  "prompt_name": "topics",
+  "json_extraction_mapping": {
+    "{{summary}}": "analyze_call.summary",
+    "{{sentiment}}": "analyze_call.sentiment"
+  }
+}
+```
+
+Use tags like `{{summary}}` in your prompt files, and they'll be replaced with values from previous outputs.
+
+### Multi-Stage Analysis
+
+Example three-stage pipeline:
+
+1. **Analyze** - Extract transcript summary and key points (cached)
+2. **Evaluate** - Score call quality using summary
+3. **Topics** - Identify discussion topics using key points
+
+Each stage builds on the previous, with selective field extraction for efficiency.
+
+## Security Considerations
+
+- Lambda functions run with least-privilege IAM roles
+- S3 buckets should have encryption enabled
+- Consider VPC endpoints for Bedrock/Transcribe
+- Audio files may contain sensitive data - apply appropriate retention policies
+- Configure S3 lifecycle rules for automated cleanup
+
 ## Version History
 
-- **v2.0** (2025-11-18): Sequential prompt processing
-  - Multi-prompt support with output chaining
-  - JSON extraction mapping
-  - Retry logic
-  - Prompt caching
-  - Region: eu-west-1
-  - Banking-only support
+**v2.0** (Current)
+- Sequential prompt processing with chaining
+- JSON extraction mapping
+- Automatic retry logic with exponential backoff
+- Prompt caching support
+- EU-west-1 deployment for Claude 3.7 Sonnet
 
-- **v1.0**: Original single-prompt architecture
+**v1.0**
+- Single-prompt architecture
+- Basic transcription and summarization
 
 ## Support
 
-For issues or questions:
-1. Check CloudWatch logs for errors
-2. Review MIGRATION_GUIDE.md
-3. Verify configuration in S3
-4. Check AWS Bedrock access for eu-west-1
+For issues:
+
+1. Check CloudWatch logs for detailed error messages
+2. Verify S3 configuration and file locations
+3. Confirm AWS Bedrock access in eu-west-1
+4. Review IAM permissions for Lambda functions
 
 ## License
 
