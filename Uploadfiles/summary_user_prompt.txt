@@ -1,0 +1,24 @@
+Analyze the following customer service call transcription from Bank Leumi.
+
+The call transcription is provided above in the CALL TRANSCRIPTION section.
+The schema and options for this analysis are also provided above.
+
+Instructions:
+1. determine if this is a valid call transcription between two or more people (valid: true/false)
+2. If valid, create a concise_summary (1-2 sentences in Hebrew) capturing the main issue
+3. Create a detailed_summary with numbered points describing the call flow in Hebrew
+4. Determine the call_sentiment using ONLY the options provided
+5. Identify if the agent made any commitments (agent_commitments: true/false)
+
+Important:
+- All summaries must be in Hebrew
+- Use only sentiment values from the provided list
+- Be specific and factual
+
+CRITICAL OUTPUT FORMAT:
+- Return ONLY the JSON object
+- Do NOT use markdown code blocks (no ```json or ```)
+- Start directly with { and end with }
+- No explanatory text before or after the JSON
+
+Return the complete JSON now:

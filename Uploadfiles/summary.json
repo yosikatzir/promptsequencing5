@@ -1,0 +1,13 @@
+{
+    "valid": true,
+    "concise_summary": "string - תקציר תמציתי של השיחה במשפט אחד או שניים",
+    "detailed_summary": {
+      "1": "string",
+      .
+      .
+      .
+      .
+    },
+    "call_sentiment": "string - one of the sentiment options provided",
+    "agent_commitments": false
+  }

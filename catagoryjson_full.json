@@ -1,0 +1,602 @@
+[
+    {
+       "category":"העברה בנקאית",
+       "subcategories":[
+          {
+             "name":"העברת זהב",
+             "hit_count":0
+          },
+          {
+             "name":"העברה בנקאית ",
+             "hit_count":0
+          },
+          {
+             "name":"בקשת אישור פקיד",
+             "hit_count":0
+          },
+          {
+             "name":"ביטול העברה ",
+             "hit_count":0
+          },
+          {
+             "name":"ביצוע מול נציג",
+             "hit_count":0
+          }
+       ]
+    },
+    {
+       "category":"שיקים",
+       "subcategories":[
+          {
+             "name":"בירור מצב הזמנה ",
+             "hit_count":0
+          },
+          {
+             "name":"החייאת פנקסי שיקים ",
+             "hit_count":0
+          },
+          {
+             "name":"חסרי כיסוי",
+             "hit_count":0
+          },
+          {
+             "name":"הזמנת פנקסי שיקים",
+             "hit_count":0
+          },
+          {
+             "name":"החזרה | הפקדה חוזרת ",
+             "hit_count":0
+          },
+          {
+             "name":"ביטול שיק | מידע על שיק מבוטל",
+             "hit_count":0
+          },
+          {
+             "name":"שיק בנקאי ",
+             "hit_count":0
+          }
+       ]
+    },
+    {
+       "category":"פאסיב",
+       "subcategories":[
+          {
+             "name":"הפקדה ",
+             "hit_count":0
+          },
+          {
+             "name":"משיכה ",
+             "hit_count":0
+          },
+          {
+             "name":"הטבה",
+             "hit_count":0
+          },
+          {
+             "name":"שבירה ",
+             "hit_count":0
+          }
+       ]
+    },
+    {
+       "category":"הלוואה",
+       "subcategories":[
+          {
+             "name":"אשראי - אי עמידה ",
+             "hit_count":0
+          },
+          {
+             "name":"פלא ",
+             "hit_count":0
+          },
+          {
+             "name":"בקשת הלוואה ",
+             "hit_count":0
+          },
+          {
+             "name":"דחיית הלוואות",
+             "hit_count":0
+          },
+          {
+             "name":"חשבוןן פיגורים",
+             "hit_count":0
+          },
+          {
+             "name":"הלוואת רכב",
+             "hit_count":0
+          },
+          {
+             "name":"שינויים בהלוואה",
+             "hit_count":0
+          },
+          {
+             "name":"פרעון הלוואה",
+             "hit_count":0
+          }
+       ]
+    },
+    {
+       "category":"הרשאות בדיגיטל",
+       "subcategories":[
+          {
+             "name":"מסירת שם משתמש",
+             "hit_count":0
+          },
+          {
+             "name":"צירוף לגלישה ישירה",
+             "hit_count":0
+          },
+          {
+             "name":"שינוי הרשאות",
+             "hit_count":0
+          }
+       ]
+    },
+    {
+       "category":"עמלות",
+       "subcategories":[
+          {
+             "name":"בירור עמלות ",
+             "hit_count":0
+          },
+          {
+             "name":"הטבות בעמלות",
+             "hit_count":0
+          },
+          {
+             "name":"החזר עמלה ",
+             "hit_count":0
+          }
+       ]
+    },
+    {
+       "category":"כרטיסי אשראי",
+       "subcategories":[
+          {
+             "name":"החייאת כרטיס",
+             "hit_count":0
+          },
+          {
+             "name":"הנפקה מהירה",
+             "hit_count":0
+          },
+          {
+             "name":"הזמנת כרטיס אשראי",
+             "hit_count":0
+          },
+          {
+             "name":"קישור כרטיס לחשבון מטח ",
+             "hit_count":0
+          },
+          {
+             "name":"ביטול כרטיס אשראי",
+             "hit_count":0
+          },
+          {
+             "name":"חסימת כרטיס ",
+             "hit_count":0
+          },
+          {
+             "name":"שחזור קוד סודי ",
+             "hit_count":0
+          },
+          {
+             "name":"שינוי מסגרת בכרטיס אשראי ",
+             "hit_count":0
+          },
+          {
+             "name":"ביטול|הכחשת עסקה",
+             "hit_count":0
+          },
+          {
+             "name":"שינוי מועד חיוב",
+             "hit_count":0
+          },
+          {
+             "name":"שינוי מועדונים",
+             "hit_count":0
+          },
+          {
+             "name":"בירור עסקאות | עסקאות דביט ",
+             "hit_count":0
+          },
+          {
+             "name":"בירור על כרטיס שנבלע ",
+             "hit_count":0
+          },
+          {
+             "name":"בירור מצב משלוח ",
+             "hit_count":0
+          },
+          {
+             "name":"בירור ניצול מסגרת אשראי ",
+             "hit_count":0
+          }
+       ]
+    },
+    {
+       "category":"עובר ושב",
+       "subcategories":[
+          {
+             "name":"הנפקת קוד לפעולה ",
+             "hit_count":0
+          },
+          {
+             "name":"שינוי | ביטול | הקצאה ",
+             "hit_count":0
+          }
+       ]
+    },
+    {
+       "category":"עיקולים",
+       "subcategories":[
+          {
+             "name":"בירור עיקול ",
+             "hit_count":0
+          },
+          {
+             "name":"ביטול | תשלום עיקול ",
+             "hit_count":0
+          }
+       ]
+    },
+    {
+       "category":"אישורים",
+       "subcategories":[
+          {
+             "name":"אישור יתרות לסוף שנה | נוכחי ",
+             "hit_count":0
+          },
+          {
+             "name":"טופס 876 | אי ניכוי מס ",
+             "hit_count":0
+          },
+          {
+             "name":"אישור בעלות חשבון ",
+             "hit_count":0
+          }
+       ]
+    },
+    {
+       "category":"רגעי אמת",
+       "subcategories":[
+          {
+             "name":"פניות הציבור ",
+             "hit_count":0
+          },
+          {
+             "name":"מנכל | מנהל הבנק ",
+             "hit_count":0
+          },
+          {
+             "name":"מפקח על הבנקים ",
+             "hit_count":0
+          },
+          {
+             "name":"הרשאה הדדית",
+             "hit_count":0
+          },
+          {
+             "name":"קללות",
+             "hit_count":0
+          }
+       ]
+    },
+    {
+       "category":"הרשאות לחיוב חשבון",
+       "subcategories":[
+          {
+             "name":"פתיחה | ביטול הרשאה לחיוב",
+             "hit_count":0
+          },
+          {
+             "name":"הפשרה",
+             "hit_count":0
+          },
+          {
+             "name":"החזר הרשאה | חסרי כיסוי ",
+             "hit_count":0
+          }
+       ]
+    },
+    {
+       "category":"הוראת קבע שקלית",
+       "subcategories":[
+          {
+             "name":"פתיחת הוראת קבע",
+             "hit_count":0
+          },
+          {
+             "name":"שינוי בהוראה קיימת ",
+             "hit_count":0
+          },
+          {
+             "name":"ביטול הוראת קבע ",
+             "hit_count":0
+          }
+       ]
+    },
+    {
+       "category":"מטבע חוץ",
+       "subcategories":[
+          {
+             "name":"בירור קבלת כספים ",
+             "hit_count":0
+          },
+          {
+             "name":"בירור על העברה בדיגיטל ",
+             "hit_count":0
+          },
+          {
+             "name":"פתיחת חשבון מטבע חוץ ",
+             "hit_count":0
+          },
+          {
+             "name":"המרת מטבע חוץ ",
+             "hit_count":0
+          },
+          {
+             "name":"העברה בתוך לאומי",
+             "hit_count":0
+          },
+          {
+             "name":"בירורים על קונים במטבע חוץ וחוסכים ",
+             "hit_count":0
+          }
+       ]
+    },
+    {
+       "category":"ניירות ערך",
+       "subcategories":[
+          {
+             "name":"העברת תיק ניירות ערך",
+             "hit_count":0
+          },
+          {
+             "name":"פתיחת פקדון ניירות ערך",
+             "hit_count":0
+          },
+          {
+             "name":"קניה|מכירה ",
+             "hit_count":0
+          }
+       ]
+    },
+    {
+       "category":"פתיחת חשבון",
+       "subcategories":[
+          {
+             "name":"בקשה לפתיחה",
+             "hit_count":0
+          },
+          {
+             "name":"בדיקת סטטוס ליד",
+             "hit_count":0
+          }
+       ]
+    },
+    {
+       "category":"סגירת חשבון",
+       "subcategories":[
+          {
+             "name":"בקשה לסגירה",
+             "hit_count":0
+          },
+          {
+             "name":"בדיקת סטטוס בקשה",
+             "hit_count":0
+          }
+       ]
+    },
+    {
+       "category":"אשראי",
+       "subcategories":[
+          {
+             "name":"מסגרת אשראי בעובר ושב",
+             "hit_count":0
+          },
+          {
+             "name":"ערבויות",
+             "hit_count":0
+          },
+          {
+             "name":"חסרי כיסוי",
+             "hit_count":0
+          },
+          {
+             "name":"בטחונות",
+             "hit_count":0
+          },
+          {
+             "name":"לקוח בחריגה",
+             "hit_count":0
+          }
+       ]
+    },
+    {
+       "category":"חשבונות רגישים",
+       "subcategories":[
+          {
+             "name":"חשבונות חריגים",
+             "hit_count":0
+          },
+          {
+             "name":"טעוני בדיקה",
+             "hit_count":0
+          },
+          {
+             "name":"נאמנויות",
+             "hit_count":0
+          },
+          {
+             "name":"נפטרים",
+             "hit_count":0
+          },
+          {
+             "name":"אפוטרופוס ומיופה כח מתמשך",
+             "hit_count":0
+          },
+          {
+             "name":"חובב",
+             "hit_count":0
+          },
+          {
+             "name":"מוקד גביה מוקדמת",
+             "hit_count":0
+          },
+          {
+             "name":"קטינים",
+             "hit_count":0
+          },
+          {
+             "name":"תושבי חוץ",
+             "hit_count":0
+          },
+          {
+             "name":"ועד בית",
+             "hit_count":0
+          },
+          {
+             "name":"גמח",
+             "hit_count":0
+          },
+          {
+             "name":"תמורה",
+             "hit_count":0
+          },
+          {
+             "name":"פירעון אשראים",
+             "hit_count":0
+          },
+          {
+             "name":"מנהלי תיקים",
+             "hit_count":0
+          }
+       ]
+    },
+    {
+       "category":"נושאים שוטפים",
+       "subcategories":[
+          {
+             "name":"מנהלי תיקים",
+             "hit_count":0
+          },
+          {
+             "name":"סגירת מעגל טיפול ",
+             "hit_count":0
+          },
+          {
+             "name":"ביטוח לאומי ",
+             "hit_count":0
+          },
+          {
+             "name":"העברת פנייה לסניף ",
+             "hit_count":0
+          },
+          {
+             "name":"חיסכון לכל ילד ",
+             "hit_count":0
+          },
+          {
+             "name":"מאותתי נטישה ",
+             "hit_count":0
+          },
+          {
+             "name":"מועדון צרכנות הוט ",
+             "hit_count":0
+          },
+          {
+             "name":"מסע לקוח ",
+             "hit_count":0
+          },
+          {
+             "name":"הסטה לאפליקציה ",
+             "hit_count":0
+          },
+          {
+             "name":"סגירת חשבון ",
+             "hit_count":0
+          },
+          {
+             "name":"סקר שירות ",
+             "hit_count":0
+          },
+          {
+             "name":"פנייה למנהל",
+             "hit_count":0
+          },
+          {
+             "name":"פתיחת חשבון",
+             "hit_count":0
+          },
+          {
+             "name":"שיחת התייעצות ",
+             "hit_count":0
+          },
+          {
+             "name":"שליחת לינק | הודעה ",
+             "hit_count":0
+          },
+          {
+             "name":"זיכוי על תנאי ",
+             "hit_count":0
+          },
+          {
+             "name":"אינדיקציה לרוסית ",
+             "hit_count":0
+          },
+          {
+             "name":"הזמנת פגישה לסניף",
+             "hit_count":0
+          },
+          {
+             "name":"דיווח יצירת קשר | ללת ",
+             "hit_count":0
+          },
+          {
+             "name":"חשבון נפטר",
+             "hit_count":0
+          },
+          {
+             "name":"תקלות להתקשר מאוחר יותר ",
+             "hit_count":0
+          },
+          {
+             "name":"בירור מצב חשבון ",
+             "hit_count":0
+          },
+          {
+             "name":"ניוד בין בנקים ",
+             "hit_count":0
+          },
+          {
+             "name":"פתיח שיחה",
+             "hit_count":0
+          },
+          {
+             "name":"אי הכנסת לקוח לסניף ",
+             "hit_count":0
+          },
+          {
+             "name":"גילוי נאות",
+             "hit_count":0
+          },
+          {
+             "name":"תשלום בנייד",
+             "hit_count":0
+          },
+          {
+             "name":"מענקים",
+             "hit_count":0
+          },
+          {
+             "name":"תלונת כספומט",
+             "hit_count":0
+          },
+          {
+             "name":"סעיף אריכות ימים",
+             "hit_count":0
+          }
+       ]
+    }
+ ]

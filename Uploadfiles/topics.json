@@ -1,0 +1,162 @@
+[
+    {
+      "topic": "אישורים",
+      "subtopics": [
+        {"subtopic": "אישור יתרות", "explanation": "", "example": ""},
+        {"subtopic": "אישור בעלות חשבון", "explanation": "", "example": ""}
+      ]
+    },
+    {
+      "topic": "הוראת קבע שקלית",
+      "subtopics": [
+        {"subtopic": "שינוי בהוראה קיימת", "explanation": "", "example": ""},
+        {"subtopic": "ביטול הוראת קבע", "explanation": "", "example": ""},
+        {"subtopic": "פתיחת הוראת קבע", "explanation": "", "example": ""}
+      ]
+    },
+    {
+      "topic": "הלוואה",
+      "subtopics": [
+        {"subtopic": "הלוואת רכב", "explanation": "", "example": ""},
+        {"subtopic": "אשראי-אי עמידה", "explanation": "", "example": ""},
+        {"subtopic": "דחיית תשלום", "explanation": "", "example": ""},
+        {"subtopic": "שינוי מועד חיוב", "explanation": "", "example": ""},
+        {"subtopic": "פרעון הלוואה", "explanation": "", "example": ""},
+        {"subtopic": "בקשת הלוואה", "explanation": "", "example": ""}
+      ]
+    },
+    {
+      "topic": "העברה בנקאית",
+      "subtopics": [
+        {"subtopic": "העברת זהב", "explanation": "", "example": ""},
+        {"subtopic": "ביטול העברה", "explanation": "", "example": ""},
+        {"subtopic": "אישור נציג להעברה בדיגיטל", "explanation": "", "example": ""},
+        {"subtopic": "בדיקת סטטוס העברה בנקאית", "explanation": "", "example": ""},
+        {"subtopic": "בקשה לביצוע הבנקאי", "explanation": "", "example": ""}
+      ]
+    },
+    {
+      "topic": "הרשאות לחיוב חשבון",
+      "subtopics": [
+        {"subtopic": "החזר הרשאה//חסרי כיסוי", "explanation": "", "example": ""},
+        {"subtopic": "פתיחת הרשאה", "explanation": "", "example": ""},
+        {"subtopic": "ביטול הרשאה", "explanation": "", "example": ""}
+      ]
+    },
+    {
+      "topic": "כרטיסי אשראי",
+      "subtopics": [
+        {"subtopic": "הטבות בעמלות", "explanation": "", "example": ""},
+        {"subtopic": "שינוי מועד חיוב", "explanation": "", "example": ""},
+        {"subtopic": "בירור ניצול מסגרת אשראי", "explanation": "", "example": ""},
+        {"subtopic": "קישור כרטיס לחשבון מטח", "explanation": "", "example": ""},
+        {"subtopic": "שחזור קוד סודי", "explanation": "", "example": ""},
+        {"subtopic": "בירור על כרטיס שנבלע", "explanation": "", "example": ""},
+        {"subtopic": "הזמנת כרטיס אשראי", "explanation": "", "example": ""},
+        {"subtopic": "הנפקה מהירה", "explanation": "", "example": ""},
+        {"subtopic": "בירור מצב משלוח", "explanation": "", "example": ""},
+        {"subtopic": "החייאת כרטיס", "explanation": "", "example": ""},
+        {"subtopic": "ביטול או חסימת כרטיס", "explanation": "", "example": ""},
+        {"subtopic": "שינוי מסגרת בכרטיס אשראי", "explanation": "", "example": ""},
+        {"subtopic": "ביטול עסקה", "explanation": "", "example": ""},
+        {"subtopic": "בירור עסקאות", "explanation": "", "example": ""}
+      ]
+    },
+    {
+      "topic": "מטבע חוץ",
+      "subtopics": [
+        {"subtopic": "פתיחת חשבון מטבע חוץ", "explanation": "", "example": ""},
+        {"subtopic": "בירור על העברה בדיגיטל", "explanation": "", "example": ""},
+        {"subtopic": "בירור קבלת כספים", "explanation": "", "example": ""},
+        {"subtopic": "המרת מטבע חוץ", "explanation": "", "example": ""},
+        {"subtopic": "הטבות בעמלות", "explanation": "", "example": ""},
+        {"subtopic": "העברת מטח", "explanation": "", "example": ""}
+      ]
+    },
+    {
+      "topic": "מסגרת עובר ושב",
+      "subtopics": [
+        {"subtopic": "שינוי מסגרת בעובר ושב", "explanation": "", "example": ""},
+        {"subtopic": "אישור חריגה", "explanation": "", "example": ""}
+      ]
+    },
+    {
+      "topic": "נושאים שוטפים",
+      "subtopics": [
+        {"subtopic": "חשבון לא פעיל", "explanation": "", "example": ""},
+        {"subtopic": "חשבון נפטר", "explanation": "", "example": ""},
+        {"subtopic": "חיסכון לכל ילד", "explanation": "", "example": ""},
+        {"subtopic": "משיכה/הפקדה כספומט", "explanation": "", "example": ""},
+        {"subtopic": "ביטוח לאומי", "explanation": "", "example": ""},
+        {"subtopic": "הזמנת פגישה לסניף", "explanation": "", "example": ""},
+        {"subtopic": "הסטה לאפליקציה", "explanation": "", "example": ""},
+        {"subtopic": "העברת פנייה לסניף", "explanation": "", "example": ""},
+        {"subtopic": "בירור יתרה", "explanation": "", "example": ""},
+        {"subtopic": "הנפקת קוד לפעולה", "explanation": "", "example": ""}
+      ]
+    },
+    {
+      "topic": "ניירות ערך",
+      "subtopics": [
+        {"subtopic": "העברת תיק ניירות ערך", "explanation": "", "example": ""},
+        {"subtopic": "פתיחת פקדון ניירות ערך", "explanation": "", "example": ""},
+        {"subtopic": "קניה/מכירה", "explanation": "", "example": ""}
+      ]
+    },
+    {
+      "topic": "סגירת חשבון",
+      "subtopics": [
+        {"subtopic": "בדיקת סטטוס בקשה", "explanation": "", "example": ""},
+        {"subtopic": "בקשה לסגירה", "explanation": "", "example": ""},
+        {"subtopic": "עיקולים", "explanation": "", "example": ""},
+        {"subtopic": "תשלום עיקול", "explanation": "", "example": ""},
+        {"subtopic": "בירור עיקול", "explanation": "", "example": ""}
+      ]
+    },
+    {
+      "topic": "עמלות בעובר ושב",
+      "subtopics": [
+        {"subtopic": "הטבות בעמלות", "explanation": "", "example": ""},
+        {"subtopic": "החזר עמלה", "explanation": "", "example": ""},
+        {"subtopic": "בירור עמלות", "explanation": "", "example": ""}
+      ]
+    },
+    {
+      "topic": "פאסיב",
+      "subtopics": [
+        {"subtopic": "שבירה", "explanation": "", "example": ""},
+        {"subtopic": "הטבה", "explanation": "", "example": ""},
+        {"subtopic": "הפקדה", "explanation": "", "example": ""},
+        {"subtopic": "משיכה", "explanation": "", "example": ""}
+      ]
+    },
+    {
+      "topic": "פתיחת חשבון",
+      "subtopics": [
+        {"subtopic": "בקשה חדשה", "explanation": "", "example": ""},
+        {"subtopic": "ליווי בקשה קיימת", "explanation": "", "example": ""}
+      ]
+    },
+    {
+      "topic": "שימוש בדיגיטל",
+      "subtopics": [
+        {"subtopic": "שינוי הרשאות", "explanation": "", "example": ""},
+        {"subtopic": "עזרה בכניסה לאתר", "explanation": "", "example": ""},
+        {"subtopic": "תקלה בדיגיטל", "explanation": "", "example": ""},
+        {"subtopic": "ליווי לקוח בדיגיטל", "explanation": "", "example": ""}
+      ]
+    },
+    {
+      "topic": "שיקים",
+      "subtopics": [
+        {"subtopic": "שיק בנקאי", "explanation": "", "example": ""},
+        {"subtopic": "שיק שחזר", "explanation": "", "example": ""},
+        {"subtopic": "החייאת פנקסי שיקים", "explanation": "", "example": ""},
+        {"subtopic": "הזמנת פנקסי שיקים", "explanation": "", "example": ""},
+        {"subtopic": "בירור מידע", "explanation": "", "example": ""},
+        {"subtopic": "בירור מצב הזמנה", "explanation": "", "example": ""},
+        {"subtopic": "הפקדה חוזרת", "explanation": "", "example": ""}
+      ]
+    }
+  ]
+  

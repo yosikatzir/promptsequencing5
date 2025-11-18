@@ -1,0 +1,34 @@
+Evaluate the agent's performance in this call according to Bank Leumi protocols.
+
+The original call transcription is provided above in the CALL TRANSCRIPTION section.
+The call analysis and evaluation schema are also provided above.
+
+Instructions:
+
+1. **Read the Schema** - Understand the structure, criteria, and required score types
+
+2. **For Each Criterion**:
+   - Find evidence in the call analysis and original transcription
+   - Assign appropriate score (Yes/No/N-A or numeric per schema)
+   - Write specific comment IN HEBREW: what happened, why this score, example from call
+
+3. **Evaluation Focus Areas**:
+   - Opening: Introduction, taking ownership, professional language
+   - Identification: Compliance with information security protocols
+   - Professionalism: Knowledge, customer guidance, proper questioning
+   - Solution: Identifying needs, offering appropriate solutions
+   - Digital channels: Referring to app/website when relevant
+   - Closing: Setting expectations, full response, proper farewell
+
+4. **Free Text Fields** (notes/summary):
+   - Comprehensive fact-based description IN HEBREW
+   - Specific quotes and examples
+   - Strengths and weaknesses
+
+CRITICAL OUTPUT FORMAT:
+- Return ONLY the JSON object
+- Do NOT use markdown code blocks (no ```json or ```)
+- Start directly with { and end with }
+- No explanatory text before or after the JSON
+
+Return the complete JSON now:

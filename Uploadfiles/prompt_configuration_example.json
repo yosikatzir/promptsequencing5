@@ -1,0 +1,67 @@
+{
+    "configurations": [
+      {
+        "prompt_name": "analyze_call",
+        "model_id": "eu.anthropic.claude-3-7-sonnet-20250219-v1:0",
+        "temperature": 0.1,
+        "top_p": 0.1,
+        "max_tokens": 4096,
+        "system_prompt_file": "summary_system_prompt.txt",
+        "user_prompt_file": "summary_user_prompt.txt",
+        "additional_files": [
+          "summary.json",
+          "sentiment_options.txt"
+        ],
+        "use_previous_output_as": null,
+        "use_caching": true,
+        "json_extraction_mapping": null
+      },
+      {
+        "prompt_name": "agent_evaluation",
+        "model_id": "eu.anthropic.claude-3-7-sonnet-20250219-v1:0",
+        "temperature": 0.2,
+        "top_p": 0.9,
+        "max_tokens": 4096,
+        "system_prompt_file": "evaluation_system_prompt.txt",
+        "user_prompt_file": "evaluation_user_prompt.txt",
+        "additional_files": [
+          "evaluation.json"
+        ],
+        "use_previous_output_as": "analyze_call",
+        "use_caching": true,
+        "json_extraction_mapping": {
+          "{{call_summary}}": "analyze_call.summary",
+          "{{sentiment}}": "analyze_call.sentiment",
+          "{{customer_satisfaction}}": "analyze_call.customer_satisfaction"
+        }
+      },
+      {
+        "prompt_name": "detect_topics",
+        "model_id": "eu.anthropic.claude-3-7-sonnet-20250219-v1:0",
+        "temperature": 0.1,
+        "top_p": 0.9,
+        "max_tokens": 2048,
+        "system_prompt_file": "topics_system_prompt.txt",
+        "user_prompt_file": "topics_user_prompt.txt",
+        "additional_files": [
+          "topics.json"
+        ],
+        "use_previous_output_as": "analyze_call",
+        "use_caching": true,
+        "json_extraction_mapping": {
+          "{{call_summary}}": "analyze_call.summary",
+          "{{main_issue}}": "analyze_call.main_issue"
+        }
+      }
+    ],
+    "global_settings": {
+      "max_retries": 5,
+      "retry_delay_seconds": 30,
+      "region": "eu-west-1",
+      "retry_on_errors": [
+        "ThrottlingException",
+        "ModelTimeoutException",
+        "ServiceQuotaExceededException"
+      ]
+    }
+  }

@@ -1,0 +1,123 @@
+Classify this call by topics and subtopics, and calculate time allocation percentages.
+
+Reference the catalog, transcription, and previous analysis provided above.
+
+You must strictly follow all the instructions below:
+
+====================================================
+PART 1 — CALL TYPE IDENTIFICATION
+====================================================
+Identify whether this call is:
+- A real customer call, **or**
+- An internal call between agents / with a supervisor.
+
+Return a field:
+"actual_customer_call": true | false
+
+Definition:
+- true = the caller is an external bank customer  
+- false = the call is strictly between employees (agent ↔ agent / supervisor)
+
+====================================================
+PART 2 — TOPIC & SUBTOPIC CLASSIFICATION (Catalog Only)
+====================================================
+Use ONLY the exact topic/subtopic pairs that appear in the uploaded topics.json file.
+- NO modifications  
+- NO new topics  
+- NO synonyms  
+- NO free-text replacements  
+
+Rules:
+- Order topics by descending total time
+- Confidence scoring:
+  - 9–10: very confident
+  - 7–8: confident
+  - 5–6: somewhat confident
+  - 1–4: low confidence
+
+Output JSON structure:
+
+{
+  "actual_customer_call": true/false,
+  "topics": [
+    {
+      "topic": "<topic name from catalog ONLY>",
+      "time_percent": <float>,
+      "confidence": <1-10>,
+      "subtopics": [
+        {
+          "name": "<subtopic name from catalog ONLY>",
+          "time_percent": <float>,
+          "confidence": <1-10>
+        }
+      ]
+    }
+  ]
+}
+
+====================================================
+PART 3 — AGENT BEHAVIOR TIME-METRICS JSON
+====================================================
+Produce a **second JSON object** focused ONLY on the AGENT’S activities and operational behaviors.
+
+Identify and measure (in percentages or seconds—use whatever is appropriate to the call length):
+
+Mandatory metrics:
+- "customer_identification_time"
+- "authentication_time"
+- "supervisor_or_coworker_assistance_time"
+- "hold_or_silence_time"
+- "active_resolution_work_time"
+
+Rules:
+- If the call is NOT with a customer (internal call), you must still classify agent activity time by context.
+- Values must be realistic, based strictly on the call’s timing.
+- All time categories must sum up to 100%.
+
+Output format:
+
+{
+  "agent_metrics": {
+    "customer_identification_time": <float>,
+    "authentication_time": <float>,
+    "supervisor_or_coworker_assistance_time": <float>,
+    "hold_or_silence_time": <float>,
+    "active_resolution_work_time": <float>
+  }
+}
+
+====================================================
+PART 4 — SINGLE OPEN-ENDED TOPIC (Not in Parts 2 or 3)
+====================================================
+Identify only **ONE** open-ended topic/subtopic pair that:
+- Is NOT part of the official catalog (topics.json)
+- Is NOT part of the agent-metrics categories above
+- Reflects an organically identified pattern or theme the AI noticed
+
+This must be a single pair only.
+
+Output format:
+
+{
+  "open_topic": {
+    "topic": "<unique theme>",
+    "subtopic": "<specific detail>"
+  }
+}
+
+====================================================
+FINAL OUTPUT STRUCTURE
+====================================================
+You must return a single JSON object combining all three sections:
+
+{
+  "actual_customer_call": true/false,
+  "topics": [...],
+  "agent_metrics": { ... },
+  "open_topic": {
+    "topic": "...",
+    "subtopic": "..."
+  }
+}
+
+

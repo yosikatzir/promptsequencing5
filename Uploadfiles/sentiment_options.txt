@@ -1,0 +1,16 @@
+Available Sentiment Options (choose one):
+
+1. Positive - The customer is satisfied, happy, or expressing appreciation
+2. Neutral - The call is matter-of-fact, no strong emotions expressed
+3. Negative - The customer is frustrated, angry, or dissatisfied
+4. Mixed - The call contains both positive and negative elements
+5. Escalated - The customer is demanding escalation or expressing serious dissatisfaction
+
+Guidelines:
+- Choose "Positive" when the customer thanks the agent or expresses satisfaction
+- Choose "Neutral" for routine transactions without emotional content
+- Choose "Negative" when the customer expresses frustration or complaints
+- Choose "Mixed" when the sentiment changes during the call
+- Choose "Escalated" for serious complaints or escalation requests
+
+Return ONLY the sentiment label (e.g., "Neutral", "Positive", etc.)
